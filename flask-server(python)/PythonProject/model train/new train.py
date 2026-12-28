@@ -145,7 +145,6 @@ class RealESRGANDataset(Dataset):
             # היא שומרת את התמונה בפורמט jpeg שדוחס את התמונה בזיכרון RAM
             #מערך הפרמטרים ששולחים מוגדר בופן הבא:
             #[פרמטר קבוע - הערך מספרי של שם_ההגדרה, הערך_שלה] - במערך הגדרנו את איכות התמונה שתתקבל
-            #מה זה _, ??????????????????????????????????
             _, encoded = cv2.imencode('.jpg', img_np, [int(cv2.IMWRITE_JPEG_QUALITY), quality])
             #לאחר הדחיסה נחזיר את את זה למטריצה רגילה של תמונה כי הפונקציה הקודת מחזירה תמונה מקודדת
             img_np = cv2.imdecode(encoded, 1)
@@ -167,7 +166,6 @@ class RealESRGANDataset(Dataset):
 # ==============================================================================
 
 def train_gan_final_official_v2():
-    # האם זה שומר את הגרדיאנטים בין השכבות????מה זה עושה?????????
     torch.set_grad_enabled(True)
     #נגדיר את המעבד עליו ירוץ הקוד
     DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
